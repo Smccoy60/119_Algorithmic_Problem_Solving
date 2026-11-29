@@ -28,7 +28,15 @@ For AI: tool/task and what you checked, changed, or rejected.]
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your search traces and output distinguish linear scanning from binary search on an ordered view.
+- Your tests cover found and missing IDs, endpoints, category duplicates, and the intentional wrong-order example.
+
+### Suggested Improvements
+
+- Complete the README contract and assistance notes, including why binary search needs the matching order.
+- Correct the between-IDs trace assertion: `len(step) -- 4` does not check the intended trace shape.
 
 ## Coding Explanation - mainly for myself to keep track of what everything is doing
 

@@ -46,4 +46,11 @@ I used AI to help explain the Monday assignment requirements, understand the sta
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your operation comparison explains why dictionaries suit ID lookup and updates, while category selection needs a scan.
+- Your queue and undo notes accurately describe FIFO processing, LIFO restoration, and preserving an unrelated priority change.
+
+### Suggested Improvements
+
+- Add the Thursday repair, cancellation, and saved-selection observations to the assignment-wide README so it documents the complete progression.
