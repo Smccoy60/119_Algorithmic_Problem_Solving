@@ -25,4 +25,12 @@ I used the supplied network_data.py graph, validation helpers in network_support
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your Case B explanation correctly identifies why blocking Office and Packing leaves no route to Loading.
+- Your route checks cover the baseline and all three restriction cases while preserving the original graph.
+
+### Suggested Improvements
+
+- Move the BFS snapshot call outside the neighbor loop so each processed room produces one snapshot after all its neighbors are handled.
+- Test the snapshot contents and an isolated room to confirm that every visited room produces exactly one snapshot.

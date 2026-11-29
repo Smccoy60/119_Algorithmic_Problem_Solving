@@ -52,4 +52,11 @@ I used AI to help explain the stable insertion-sort and pipeline requirements, w
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your stable sort preserves the order of equal-age tickets.
+- Separate display and search views keep binary search aligned with its ID-order requirement.
+
+### Suggested Improvements
+
+- Update the wrong-view test to search the age-ordered display and assert the expected miss for T406.

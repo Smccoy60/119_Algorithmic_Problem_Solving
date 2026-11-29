@@ -26,4 +26,11 @@ We used the supplied AL07 starter files, coin cases, validation and reference so
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your counterexamples distinguish a greedy miss from an impossible payment.
+- Your memoization comparison clearly shows saved calls and the storage tradeoff.
+
+### Suggested Improvements
+
+- Add a focused test showing that an already-cached zero is recognized as a cache hit.

@@ -32,4 +32,11 @@ I used the supplied app_runner.py, resource_data.py, resource_display.py and res
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your set-based comparisons count repeated tags only once, and your boundary checks cover empty and missing tags.
+- Your ranking tests and explanations show how the ID tie-break and increased queue weight change the shortlist.
+
+### Suggested Improvements
+
+- No improvements identified for the completed Stage 1 and Stage 2 work.

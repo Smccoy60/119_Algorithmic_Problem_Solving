@@ -79,6 +79,14 @@ py -3.14 test_assignment.py
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your recommendations fit the workloads: scan for the first single lookup, and build and reuse an index for repeated requests.
+- You accurately explain scan cases, index construction and storage, and the O(1), O(n), O(n^2), and O(log n) growth patterns.
+- Your focused tests cover found and missing IDs, empty input, repeated lookups, request order, unchanged records, and duplicate-ID rejection.
+
+### Suggested Improvements
+
+- Include each found book's title in the scan output, along with its ID and author, as required by the assignment.
 
 

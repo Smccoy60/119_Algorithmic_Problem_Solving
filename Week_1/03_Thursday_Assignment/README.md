@@ -145,4 +145,13 @@ Used AI to troubleshooot indentation issues, and verify expected output.  All co
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your named Boolean conditions make the Thursday follow-up rule easier to read.
+- Your age-boundary and changed/preserved-result checks show how the policy affects selection.
+- You recorded debugging observations and disclosed where AI helped.
+
+### Suggested Improvements
+
+- Validate every required field and its allowed values — including blank IDs and negative ages.
+- Add focused tests for those validation cases.

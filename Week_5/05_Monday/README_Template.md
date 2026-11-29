@@ -44,4 +44,11 @@ I used AI to help create focused assertions for both functions.  I reviewed the 
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Both traversals correctly include received donations and exclude pledges.
+- Your equal-amount, different-status test checks the selection rule independently.
+
+### Suggested Improvements
+
+- Add malformed-record tests for Boolean, fractional, and missing amounts in both traversals.
