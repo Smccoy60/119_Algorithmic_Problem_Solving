@@ -2,7 +2,7 @@
 
 Name: Sarah Imhoff
 Partner(s): Mark VanDenBeckens
-My contribution: Mark and I used paried programmign for both Tuesday and Thursday.  We switched roles about every 20 minutes while workgn on teh programming and test assignments so that we both had time coding and reviewign/testing the work. 
+My contribution: Mark and I used paried programmign for both Tuesday and Thursday.  We switched roles about every 20 minutes while working on the programming and test assignments so that we both had time coding and reviewign/testing the work. 
 
 ## Run
 

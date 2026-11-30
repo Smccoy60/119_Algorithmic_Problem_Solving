@@ -45,8 +45,6 @@ def main():
         else:
                 print("Index Found: None")
 
-
-
 # TUESDAY - Recognize growth; wait for Tuesday's instruction.
 # Inspect first_id, all_ids, ordered_pairs, and halving_sizes in growth_examples.py.
 # Ask whether each examines one item, visits every item, visits every pair,

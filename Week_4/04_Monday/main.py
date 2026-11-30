@@ -58,9 +58,6 @@ def binary_search(records, target, key=id_key):
     # The interval became empty, so the target was not found.
     return None, trace
 
-
-# TUESDAY CHECKPOINT - Verify the contract and preserve an independent submission.
-
 def main():
     """Show completed searches with readable results and two small teaching traces."""
 

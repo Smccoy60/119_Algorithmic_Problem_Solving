@@ -21,7 +21,6 @@ def greedy_change(denominations, target):
         return chosen
     return None
 
-
 # THURSDAY — The recurrence and counters are supplied; add lookup and storage.
 def calculate_cached(n, cache, counts):
     """Return F(n), reusing saved answers while counting all calls and hits."""
