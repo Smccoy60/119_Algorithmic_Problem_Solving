@@ -41,6 +41,34 @@ def test_traversals():
 
     assert tiny == original
 
+    # Test - BFS creates one snapshot per visited room.
+    assert len(bfs_trace) == len(bfs_order)
+
+    # Test - Verify the first BFS snapshot.
+    assert bfs_trace[0] == {
+        "processed": "A",
+        "pending": ["B", "C"],
+        "seen": ["A", "B", "C"]
+    }
+
+    # Test - Verify the third BFS snapshot.
+    assert bfs_trace[2] == {
+        "processed": "C",
+        "pending": [],
+        "seen": ["A", "B", "C"]
+    }
+
+    # Test - An isolated room also produces one snapshot.
+    isolated_order, isolated_trace, isolated_edges = breadth_first(tiny, "D")
+    assert isolated_order == ["D"]
+    assert len(isolated_trace) == 1
+    assert isolated_trace[0] == {
+        "processed": "D",
+        "pending": [],
+        "seen": ["D"]
+    }
+    assert isolated_edges == 0
+
 
 def test_paths_and_personal_case():
     tiny = {"A": ["B"], "B": ["A", "C"], "C": ["B"], "D": []}

@@ -34,3 +34,37 @@ I used the supplied network_data.py graph, validation helpers in network_support
 
 - Move the BFS snapshot call outside the neighbor loop so each processed room produces one snapshot after all its neighbors are handled.
 - Test the snapshot contents and an isolated room to confirm that every visited room produces exactly one snapshot.
+
+
+### Resubmission Corrections
+
+After reviewing the feedback, I corrected the placement of the BFS snapshot in main.py.
+
+Previously, record_step() was called inside teh neighbor loop. This caused a snapshot to be recorded each time a neighbor was examined instead of once for each room that was processed.
+
+I moved record_step() outside teh neighbor loop so that BFS now creates one snapshot after all neighbors of the current room have been handled.
+
+### Additional Testing
+
+I added focused tests for the BFS snapshots.
+
+THe new tests verify that:
+
+* The number of snapshots equals the number of rooms visited by BFS.
+* After processing A, the pending queue contains B and C.
+* After processing B, only C remains in the queue.
+* After processing C, the queue is empty.
+* An isolated room with no neighbors still produces exactly one snapshot.
+* The isolated room examines zero adjacency entries.
+
+After making these changes, I ran test_assignments.py and received the message "AL08 Checks passed."
+
+### What I Learned
+
+This feedback helped me understand that the placement of a statement inside or outside a loop can change how often an operation occurs.
+
+The neighbor loop is responsible for examining all of the current room's connections. A BFS snapshot, however, should represent the state after the entire room has been processed.
+
+I also learned why testing an isolated node is useful. An isolated room has no neighbors, so the neighbor loop never runs. Recording the snapshot after that loop ensures the isolated room still receives one snapshot.
+
+These corrections improved the teaching trace without changing the BFS traversal order or the shortest-route algorithm.

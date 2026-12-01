@@ -27,7 +27,7 @@ def breadth_first(graph, start):
             if neighbor not in discovered:
                 discovered.add(neighbor)
                 queue.append(neighbor)
-            record_step(trace, current, queue, discovered)
+        record_step(trace, current, queue, discovered)
 
     return order, trace, edge_count
 
