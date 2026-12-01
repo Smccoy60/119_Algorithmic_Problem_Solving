@@ -34,7 +34,11 @@ def main():
         index_result = indexed_lookup(catalog_index, book_id)
         print(f"\nLooking for {book_id}")
         if scan_result:
-            print(f"Scan Found: " f"{scan_result['id']} - " f"{scan_result['author']}")
+            print(
+                 f"Scan Found: {scan_result['id']} - "
+                 f"{scan_result['title']} by "
+                 f"{scan_result['author']}"
+            )
         else:
             print("Scan Found: None")
         if index_result:

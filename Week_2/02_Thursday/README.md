@@ -89,4 +89,38 @@ py -3.14 test_assignment.py
 
 - Include each found book's title in the scan output, along with its ID and author, as required by the assignment.
 
+### Resubmission Corrections
+
+After reviewing the feedback, I updated the scan output in main.py to include the book title along with the book ID and author.
+
+Previously, the scan output displayed only the book ID and author. The assignment required all three pieces of information.
+
+I corrected the print statement so the scan output now displays the ID, titel, and author.
+
+### Additional Testing
+
+I added three focused output checks to test the correction.
+
+Test 1: Verified that the B1 scan output includes the book ID, title, and author.
+
+Test 2: Verified that the B4 scan output includes the book ID, title, and author.
+
+Test 3: Vefified that searching for a missing book still displays "Scan Found: None."
+
+After making these changes, I ran the main program and confirmed that the scan output displayed the correct information.
+
+I also ran test_assignment.py and received the message "Assignment checks passed."
+
+### What I Learned
+
+This feedback helped me understand that returning the correct information from a function is only part of completing as assignment. 
+
+The program must also display the information required by the user.
+
+My original scan_lookup() function correctly returned the book record, but my print statement did not display every required field. 
+
+I learned that testing program output is just as important as testing the values returned by functions.
+
+These corrections improved the program without changing the original lookup algorithms or their Big-O behavior.
+
 
