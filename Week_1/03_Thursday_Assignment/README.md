@@ -155,3 +155,48 @@ Used AI to troubleshooot indentation issues, and verify expected output.  All co
 
 - Validate every required field and its allowed values — including blank IDs and negative ages.
 - Add focused tests for those validation cases.
+
+### Resubmission Corrections
+
+After reviewing the feedback, I updated my ticket validation function to check all required fields and their allowed values. 
+
+Previously, my program checked ticket age and status, but it did not validate every required field.
+
+I made the following improvements:
+
+- Added validation to reject missing or blank ticket IDs.
+- Added validation to reject negative ticket ages.
+- Confirmed that ticket ages must be whole numbers.
+- Added validation for missing or invalid categories.
+- Added validation for missing or invalid priorties.
+- Kept the existing validation for ticket status.
+- Preserved the original follow-up policy.
+
+### Additional Testing
+
+I added six new test cases to verify the udpated validation rules.
+
+Test 1: Confirmed that a blank ticket ID is rejected.
+Test 2: Confirmed that a negative ticket age is rejected.
+Test 3: Confirmed that a missing category is rejected.
+Test 4: Confirmed that an invalid priority is rejected.
+Test 5: Confirmed that a missing ticket ID is rejected.
+Test 6: Confirmed that a negative-age ticket cannot qualify for follow-up.
+
+After making these changes, I ran the assignment tests and received the message "Assignment checks passed."
+
+I also ran the main program and confirmed that it continued to display seven valid open tickets and three tickets requiring follow-up. 
+
+The original invalid tickets continued to produce validation messages. 
+
+### What I Learned
+
+This feedback helped me understand that validating data means more than checkign whether a value exists.
+
+I also need to make sure the value is the correct type and falls within the allowed range.
+
+For example, a ticket age of -2 is a whole number, but it is not a valid number of days. 
+
+I also learned that adding focused tests helps verify that invalid information is rejected before it can affect the program's results. 
+
+These improvements made my program more reliable without changing the original follow-up rules. 

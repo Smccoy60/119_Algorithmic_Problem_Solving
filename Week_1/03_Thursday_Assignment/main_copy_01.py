@@ -6,14 +6,33 @@ def validate_ticket(ticket):
     """Return readable issues, or an empty list when the ticket is valid."""
     issues = []
     ticket_id = ticket.get("id", "Unknown ID")
+
+    # Check Ticket ID
+    if not isinstance(ticket.get("id"), str) or not ticket["id"].strip():
+        issues.append(f"{ticket_id}: missing or blank id")
+
+    # Check Ticket Age
     if "age_days" not in ticket:
         issues.append(f"{ticket_id}: missing age_days")
     elif isinstance(ticket["age_days"], bool):
         issues.append(f"{ticket_id}: age_days cannot be True or False")
     elif not isinstance(ticket["age_days"], int):
-        issues.append(f"{ticket_id}: age_days must be a number")
+        issues.append(f"{ticket_id}: age_days must be a whole number")
+    elif ticket["age_days"] < 0:
+        issues.append(f"{ticket_id}: age_days cannot be negative")
+
+    # Check Ticket Status
     if ticket.get("status") not in ["open", "closed"]:
         issues.append(f"{ticket_id}: invalid status")
+
+    # Check Ticket Category
+    if ticket.get("category") not in ["software", "access", "network"]:
+        issues.append(f"{ticket_id}: invalid category")
+
+    # Check Ticket Priority
+    if ticket.get("priority") not in ["high", "normal", "low"]:
+        issues.append(f"{ticket_id}: invalid priority")
+    
     return issues
 
 def select_open_tickets(records):

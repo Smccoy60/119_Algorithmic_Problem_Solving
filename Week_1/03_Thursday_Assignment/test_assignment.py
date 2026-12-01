@@ -15,7 +15,7 @@ def assignment_checks():
     """Run the focused checks you create from the assignment's coverage checklist."""
     ## Open ticket selection tests
     check_selection(
-select_open_tickets, 
+        select_open_tickets, 
         [],
         [],
         0
@@ -210,7 +210,100 @@ select_open_tickets,
         0
     )
 
+def validation_checks():
+    # Test 1: Blank ticket ID
+    check_selection(
+        select_open_tickets,
+        [
+            {
+                "id": "",
+                "status": "open",
+                "category": "software",
+                "age_days": 2,
+                "priority": "high"
+            }
+        ],
+        [],
+        1
+    )
 
+    # Test 2: Negative Ticket Age
+    check_selection(
+        select_open_tickets,
+        [
+            {
+                "id": "T500",
+                "status": "open",
+                "category": "software",
+                "age_days": -2,
+                "priority": "high"
+            }
+        ],
+        [],
+        1
+    )
+
+    # Test 3: Missing Category
+    check_selection(
+        select_open_tickets,
+        [
+            {
+                "id": "T501",
+                "status": "open",
+                "age_days": 2,
+                "priority": "high"
+            }
+        ],
+        [],
+        1
+    )
+
+    # Test 4: Invalid Priority
+    check_selection(
+        select_open_tickets,
+        [
+            {
+                "id": "T502",
+                "status": "open",
+                "category": "software",
+                "age_days": 2,
+                "priority": "urgent"
+            }
+        ],
+        [],
+        1
+    )
+
+    # Test 5: Missing Ticket ID
+    check_selection(
+        select_open_tickets,
+        [
+            {
+                "status": "open",
+                "category": "software",
+                "age_days": 2,
+                "priority": "high"
+            }
+        ],
+        [],
+        1
+    )
+
+    # Test 6: Negative age cannot qualify for follow-up
+    check_selection(
+        select_follow_up,
+        [
+            {
+                "id": "T503",
+                "status": "open",
+                "category": "access",
+                "age_days": -1,
+                "priority": "high"
+            }
+        ],
+        [],
+        1
+    )
 
 
 def main():
@@ -218,6 +311,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Run tests without Python optimization (-O).")
     assignment_checks()
+    validation_checks()
     print("Assignment checks passed.")
 
 
