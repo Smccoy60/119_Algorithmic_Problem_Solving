@@ -86,6 +86,15 @@ def test_thursday():
     assert hits == 0
     assert len(cache) == 1
 
+    # Test - An already-cached zero must count as a cache hit.
+    cache = {0: 0}
+    counts = {"calls": 0, "hits": 0}
+    result = calculate_cached(0, cache, counts)
+    assert result == 0
+    assert counts["calls"] == 1
+    assert counts["hits"] == 1
+    assert cache == {0: 0}
+
     # Check the base case n = 1
     result, calls, hits, cache = cached_fibonacci(1, calculate_cached)
     assert result == 1

@@ -34,3 +34,36 @@ We used the supplied AL07 starter files, coin cases, validation and reference so
 ### Suggested Improvements
 
 - Add a focused test showing that an already-cached zero is recognized as a cache hit.
+
+### Resubmission Correction
+
+After reviewing the feedback, I added a focused test to verify that an already-cached Fibonacci value of zero is recognized as a cache hit.
+
+My original calculate_cached() function already handled this correctly, but I had not included a specific test to demonstrate that behavior. 
+
+### Additional Testing
+
+I created a cache containing the saved value {0: 0} and initialized the call and hit counters to zero.
+
+I then called calculate_cached() with n = 0.
+
+The test verified that: 
+
+- The function returned the correct answer of 0.
+- The function call counter increased to 1.
+- The cache hit counter increated to 1.
+- The original cached value remained unchanged.
+
+After adding the test, I ran test_assignment.py and received the message "AL07 checks passed."
+
+### What I Learned
+
+This feedback helped me understand the different between checkign whether a dictionary contains a key and checking whether its value is true.
+
+In Python, zero is considered false in a Boolean expression.  However, zero can still be a valid answer stored in a dictionary. 
+
+Using "if n in cache" correctly checks whether the answer has already been saved, even when the saved value is zero.
+
+I also learned that testing boundary cases helps demonstrate that an algorithm works correctly in situations that might otherwise be overlooked. 
+
+This correction improved my test coverage without requiring changes to the original memoization algorithm. 
