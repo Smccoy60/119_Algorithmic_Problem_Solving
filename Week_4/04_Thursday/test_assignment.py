@@ -244,13 +244,14 @@ def assignment_checks():
     assert missing_binary_trace == [(0, 3, 1, "T403"), (2, 3, 2, "T405"), (3, 3, 3, "T406"),]
 
     # Test 10 - Deliberate wrong-view example
-    wrong_position, wrong_trace = binary_search(selected_at_4, "T406", key=id_key)
+    wrong_position, wrong_trace = binary_search(display_at_4, "T406", key=id_key)
 
-    # Test 11 - T406 is present, but the age display is not ID ordered.
+    # Test 11 - Confirm T406 exists in the age-ordered display
     assert any(record["id"] == "T406" for record in display_at_4)
 
-    # Test 12 - For this supplied fixture, invalid binary search misses it.
+    # Test 12 - Confirm the expected miss for this specific example.
     assert [record["id"] for record in display_at_4] == ["T406", "T402", "T403", "T405"]
+    assert wrong_position is None
     assert len(wrong_trace) > 0
 
     # Issued change to minimu days = 7

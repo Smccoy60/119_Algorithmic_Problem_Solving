@@ -60,3 +60,37 @@ I used AI to help explain the stable insertion-sort and pipeline requirements, w
 ### Suggested Improvements
 
 - Update the wrong-view test to search the age-ordered display and assert the expected miss for T406.
+
+### Resubmission Corrections
+
+After reviewing the feedback, I corrected the wrong-view binary search test in test_assignment.py.
+
+Previously, my test performed binary search on the selected source-order list instead of the age-ordered display view.
+
+I changed the test to use display_at_4 so it correctly demonstrates what happens when binary search is used on a list that is not sorted by the search key.
+
+### Additional Testing
+
+I updated the test to verify three things:
+
+Test 1: Confirmed that T406 exists in the age-ordered display view.
+
+Test 2: Confirmed that the display view contains the expected ticket order: T406, T402, T403, T405.
+
+Test 3: Added an assertion confirming that binary search returns None when searching for T406 in this incorrectly ordered view.
+
+After making these corrections, I ran test_assignment.py and received the message "AL05 Tuesday checks passed."
+
+### What I Learned
+
+This feedback helped me better understand why binary search requires the data to be sorted by the same key being searched. 
+
+Even when a ticket exists in a list, binary search may fail to find it if the list is not correctly ordered.
+
+I also learned that a test should verify the actual expected result rather than simply checking that the search ran. 
+
+The corrected test now demonstrates a specific example where binary search misses an existing ticket because the ordering requirement was not followed. 
+
+These changes improved my testing without changing the original sorting or searching algorithms. 
+
+
