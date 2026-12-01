@@ -165,6 +165,50 @@ def assignment_checks():
     except ValueError:
         pass
 
+    #14 Test - Boolean amounts must be rejected
+    boolean_entry = {
+        "type": "entry",
+        "name": "Boolean donation",
+        "amount": True,
+        "status": "received",
+    }
+
+    for total_function in [recursive_total, iterative_total]:
+        try:
+            total_function(boolean_entry, included_status)
+            assert False, "Boolean amount should raise ValueError"
+        except ValueError:
+            pass
+
+    #15 Test - Fractional amounts must be rejected
+    fractional_entry = {
+        "type": "entry",
+        "name": "Fractional donation",
+        "amount": 12.5,
+        "status": "received",
+    }
+
+    for total_function in [recursive_total, iterative_total]:
+        try:
+            total_function(fractional_entry, included_status)
+            assert False, "Fractional amount should raise ValueError"
+        except ValueError:
+            pass
+
+    #16 Test - Missing amounts must be rejected
+    missing_amount_entry = {
+        "type": "entry",
+        "name": "Missing amount donation",
+        "status": "received",
+    }
+
+    for total_function in [recursive_total, iterative_total]:
+        try:
+            total_function(missing_amount_entry, included_status)
+            assert False, "Missing amount should raise ValueError"
+        except ValueError:
+            pass
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run tests without -O so assertions remain enabled.")

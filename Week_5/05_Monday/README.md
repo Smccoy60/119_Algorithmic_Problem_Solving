@@ -52,3 +52,35 @@ I used AI to help create focused assertions for both functions.  I reviewed the 
 ### Suggested Improvements
 
 - Add malformed-record tests for Boolean, fractional, and missing amounts in both traversals.
+
+### Resubmission Corrections
+
+After reviewing the feedback, I added three additional validation tests to test_assignment.py.
+
+My original recursive_total() and iterative_total() functions already used the supplied validate_node() function to check records before processing them.
+
+However, I had not specifically tested Boolean, fractional, and missing donation amounts.
+
+### Additional Testing
+
+I added the following tests:
+
+Test 14: Boolean Amount - Verified that a donation amount of True raises a ValueError.
+Test 15: Fractional Amount - Verified that a donation amount of 12.5 raises a ValueError.
+Test 16: Missing Amount - Verified that a donation record without an amount raises a ValueError.
+
+Each test checks both recursive_total() and iterative_total() to confirm that both traversal methods reject invalid donation amounts.
+
+After making these changes, I ran test_assignment.py and received the message "AL06 checks passed."
+
+### What I Learned
+
+This feedback helped me understand why testing invalid data is just as important as testing valid data.  
+
+For example, Python considers Boolean values related to integers, but True and False should not be accepted as donation amounts. 
+
+I also learned that both algorithms amust follow the same validation rules, even though they process nested records differently. 
+
+The recursive approach uses function calls to process nested groups, while the iterative approach uses an explicit stack.
+
+These additional tests helped confirm that both approaches correctly reject malformed records without changing the original algorithms.
