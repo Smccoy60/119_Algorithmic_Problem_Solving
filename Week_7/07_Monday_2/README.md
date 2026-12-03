@@ -48,4 +48,12 @@ I used the supplied app_runner.py, resource_data.py, resource_display.py and res
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your weighted example explains why LR003 moves ahead of LR002, and the explicit ID tie-break keeps equal-weight results independent of catalog order.
+- Your separate metadata experiments show that changed tags alter recommendations, while a title edit changes the fingerprint without changing the ranking.
+- You clearly explain that the fingerprint covers selected local metadata, not source authenticity or recommendation quality.
+
+### Suggested Improvements
+
+- No improvements identified for the assigned scope.
