@@ -29,4 +29,12 @@ I used the supplied starter files, practice concepts, and output reference. I us
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Your two badge-scan methods produce the required report while preserving first-repeat order.
+- Your BFS implementation returns permitted fewest-connection routes, including the reroute and no-route cases.
+- Your ranking repair considers all resources, uses the weighted tag union, and applies the required tie ordering.
+
+### Suggested Improvements
+
+- No required corrections identified for this assessment.
